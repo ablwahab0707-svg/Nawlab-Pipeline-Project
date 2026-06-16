@@ -1,0 +1,10 @@
+
+  {
+    "editor.bracketPairColorization.enabled": false,
+    "editor.guides.bracketPairs": false,
+    "workbench.colorCustomizations": {
+      "diffEditor.insertedTextBackground": "#00000000",
+      "diffEditor.insertedLineBackground": "#00000000"
+    },
+    "salesforcedx-vscode-core.show-cli-success-msg": false
+  }

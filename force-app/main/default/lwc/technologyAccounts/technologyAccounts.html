@@ -1,0 +1,68 @@
+<template>
+    <lightning-card title="Technology Accounts" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading Technology accounts" size="medium"></lightning-spinner>
+            </template>
+
+            <template if:true={hasError}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <p>{errorMessage}</p>
+                </div>
+            </template>
+
+            <template if:true={hasAccounts}>
+                <p class="slds-text-body_small slds-m-bottom_small">
+                    {accounts.length} account(s) found
+                </p>
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped"
+                       role="grid"
+                       aria-label="Technology Accounts">
+                    <thead>
+                        <tr class="slds-text-title_caps">
+                            <th scope="col"><div class="slds-truncate" title="Name">Name</div></th>
+                            <th scope="col"><div class="slds-truncate" title="Phone">Phone</div></th>
+                            <th scope="col"><div class="slds-truncate" title="Website">Website</div></th>
+                            <th scope="col"><div class="slds-truncate" title="City">City</div></th>
+                            <th scope="col"><div class="slds-truncate" title="Country">Country</div></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={accounts} for:item="account">
+                            <tr key={account.Id}>
+                                <td>
+                                    <div class="slds-truncate" title={account.Name}>
+                                        <a href={account.recordUrl} target="_blank">{account.Name}</a>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="slds-truncate" title={account.Phone}>{account.Phone}</div>
+                                </td>
+                                <td>
+                                    <div class="slds-truncate" title={account.Website}>{account.Website}</div>
+                                </td>
+                                <td>
+                                    <div class="slds-truncate" title={account.BillingCity}>{account.BillingCity}</div>
+                                </td>
+                                <td>
+                                    <div class="slds-truncate" title={account.BillingCountry}>{account.BillingCountry}</div>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+
+            <template if:true={isEmpty}>
+                <div class="slds-illustration slds-illustration_small slds-p-vertical_large">
+                    <p class="slds-text-body_regular slds-text-color_weak">
+                        No Technology accounts found.
+                    </p>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Account field data">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading account fields" size="medium"></lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error">
+                    <p>{errorMessage}</p>
+                </div>
+            </template>
+
+            <template if:true={hasFields}>
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                    <thead>
+                        <tr class="slds-text-title_caps">
+                            <th scope="col"><div class="slds-truncate" title="Field">Field</div></th>
+                            <th scope="col"><div class="slds-truncate" title="API Name">API Name</div></th>
+                            <th scope="col"><div class="slds-truncate" title="Value">Value</div></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={fields} for:item="field">
+                            <tr key={field.apiName}>
+                                <td><div class="slds-truncate" title={field.label}>{field.label}</div></td>
+                                <td><div class="slds-truncate" title={field.apiName}>{field.apiName}</div></td>
+                                <td><div class="slds-truncate" title={field.value}>{field.value}</div></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+
+            <template if:false={hasFields}>
+                <template if:false={isLoading}>
+                    <p>No fields were returned for this Account record.</p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
