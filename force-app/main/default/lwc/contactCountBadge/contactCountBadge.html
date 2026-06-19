@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="Contact Count" icon-name="standard:contact">
+        <div class="slds-p-around_medium">
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+
+            <template if:true={hasError}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <p>{errorMessage}</p>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:false={hasError}>
+                    <div class="slds-align_absolute-center slds-p-vertical_small">
+                        <span class={badgeClass} aria-label="Contact count">{count}</span>
+                        <p class="slds-text-body_regular slds-m-top_x-small slds-text-align_center">
+                            Related Contact(s)
+                        </p>
+                    </div>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

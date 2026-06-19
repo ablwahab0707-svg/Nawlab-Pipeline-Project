@@ -22,7 +22,7 @@ public with sharing class AccountFieldController {
 
         for (String fieldName : fieldMap.keySet()) {
             Schema.DescribeFieldResult fieldDescribe = fieldMap.get(fieldName).getDescribe();
-            if (fieldDescribe.isQueryable() && fieldDescribe.isAccessible()) {
+            if (fieldDescribe.isAccessible()) {
                 queryableFields.add(fieldName);
             }
         }

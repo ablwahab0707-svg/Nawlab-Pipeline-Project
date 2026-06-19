@@ -1,0 +1,19 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.badge_green {
+    background-color: #2e844a;
+}
+
+.badge_yellow {
+    background-color: #c59008;
+}
